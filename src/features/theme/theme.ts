@@ -13,7 +13,6 @@ export function initTheme(): void {
   const update = () => {
     const next = nextTheme(root.dataset.theme);
     label.textContent = next === "light" ? "Light" : "Dark";
-    button.setAttribute("aria-label", `Color theme ${next === "light" ? "Light" : "Dark"}`);
   };
   update();
   button.addEventListener("click", () => {

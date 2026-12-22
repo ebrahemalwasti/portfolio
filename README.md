@@ -23,7 +23,7 @@ Astro generates static HTML at build time. Structured project, experience and sk
 
 ## Local development
 
-Use Node.js 22.14 or newer (CI uses Node 22) and npm. From a fresh checkout:
+Use Node.js 22.23.4 or newer (CI uses Node 22) and npm. From a fresh checkout:
 
     npm ci
     npm run dev
