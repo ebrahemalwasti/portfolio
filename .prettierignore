@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+assets
+public/assets
+index.html
+404.html
+favicon.svg
+robots.txt
+sitemap.xml
+package-lock.json
+test-results
+playwright-report
+.test-baseline

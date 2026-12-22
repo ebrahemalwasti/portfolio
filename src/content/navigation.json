@@ -1,0 +1,46 @@
+[
+  {
+    "id": "home",
+    "label": "Home"
+  },
+  {
+    "id": "about",
+    "label": "About"
+  },
+  {
+    "id": "experience",
+    "label": "Experience"
+  },
+  {
+    "id": "projects",
+    "label": "Projects"
+  },
+  {
+    "id": "expertise",
+    "label": "Technical expertise"
+  },
+  {
+    "id": "research",
+    "label": "Research"
+  },
+  {
+    "id": "leadership",
+    "label": "Leadership"
+  },
+  {
+    "id": "education",
+    "label": "Education"
+  },
+  {
+    "id": "approach",
+    "label": "Engineering approach"
+  },
+  {
+    "id": "resume",
+    "label": "Resume"
+  },
+  {
+    "id": "contact",
+    "label": "Contact"
+  }
+]

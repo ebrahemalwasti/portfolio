@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "../projects/ProjectCard.astro";
+import { uniqueSorted } from "../../lib/content";
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  titles: ReadonlyMap<string, string>;
+}
+const { projects, titles } = Astro.props;
+const categories = uniqueSorted(projects.flatMap((p) => p.data.categories));
+const technologies = uniqueSorted(projects.flatMap((p) => p.data.technologies));
+const maturities = uniqueSorted(projects.map((p) => p.data.maturity));
+---
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="eyebrow">Project explorer</p><h2>The engineering behind the work.</h2><p
+        class="lead"
+      >
+        Explore industrial, independent and academic projects. Each case study includes ownership,
+        methods, a conceptual architecture and current maturity.
+      </p>
+    </header>
+    <div class="filters" id="project-filters" hidden>
+      <div class="field">
+        <label for="project-search">Search projects</label><input
+          type="search"
+          id="project-search"
+          placeholder="e.g. OCR, LangGraph, medical AI"
+        />
+      </div>
+      <div class="field">
+        <label for="category">Discipline</label><select id="category"
+          ><option value="">All disciplines</option><option value="featured"
+            >Featured projects</option
+          >{categories.map((value) => <option>{value}</option>)}</select
+        >
+      </div>
+      <div class="field">
+        <label for="tech">Technology</label><select id="tech"
+          ><option value="">All technologies</option>{
+            technologies.map((value) => <option>{value}</option>)
+          }</select
+        >
+      </div>
+      <div class="field">
+        <label for="maturity">Maturity</label><select id="maturity"
+          ><option value="">All stages</option>{
+            maturities.map((value) => <option>{value}</option>)
+          }</select
+        >
+      </div>
+    </div>
+    <div class="filter-footer" id="project-tools" hidden>
+      <span id="project-count" role="status"></span><button class="plain" id="reset-projects"
+        >Clear filters</button
+      >
+    </div>
+    <div class="projects-grid" id="project-grid">
+      {projects.map((project) => <ProjectCard {project} {titles} />)}
+    </div>
+    <p class="empty" id="no-projects" hidden>
+      No matching projects. Try another search or clear the filters.
+    </p>
+    <div class="public-links">
+      <h3>Public code &amp; experiments</h3><p class="muted">
+        Selected repositories available on GitHub; these are separate from confidential industrial
+        systems.
+      </p>
+      <div class="link-list">
+        <a href="https://github.com/ebrahemalwasti/DDI">DDI <span aria-hidden="true">↗</span></a><a
+          href="https://github.com/ebrahemalwasti/Mammogram-image-processing"
+          >Mammogram image processing <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/ebrahemalwasti/Montgomery-Health-Safety-Map"
+          >Montgomery health &amp; safety map <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/ebrahemalwasti/Semantic-Web-Stack"
+          >Semantic Web Stack <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/ebrahemalwasti/8_puzzel_game"
+          >8-puzzle game <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/ebrahemalwasti/password-strength"
+          >Password strength experiment <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/ebrahemalwasti/HopeCenter"
+          >HopeCenter management system <span aria-hidden="true">↗</span></a
+        >
+      </div><a href="https://github.com/ebrahemalwasti?tab=repositories" class="text-link"
+        >Browse all public repositories →</a
+      >
+    </div>
+  </div>
+</section>

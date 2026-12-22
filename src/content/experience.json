@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ai-team-lead",
+    "order": 1,
+    "title": "AI Team Lead",
+    "date": "Oct 2026 – Present",
+    "organization": "Smart Software Services",
+    "summary": "Promoted from AI Engineer. Lead technical planning, architecture and model selection, review deliverables, allocate sprint work and contribute directly to AI development.",
+    "contributions": [
+      "Make final technical decisions on approaches, research priorities and engineering methodologies.",
+      "Coordinate a small AI team and cross-departmental technical dependencies; review progress and communicate risks to management.",
+      "Lead pre-production agentic QA and development of the internal human-validation platform, while continuing model research and operational AI work.",
+      "Designed and initiated prompt engineering training for software professionals."
+    ],
+    "related": ["smartqa", "realorscreen", "recap", "alpr"]
+  },
+  {
+    "id": "ai-engineer",
+    "order": 2,
+    "title": "AI Engineer",
+    "date": "May 2026 – Sep 2026",
+    "organization": "Smart Software Services",
+    "summary": "Designed the AI pipeline for image-based ALPR and contributed to the initial production deployment in August 2026. Developed computer vision models, inference APIs and video intelligence workflows.",
+    "contributions": [
+      "Defined data annotation and dataset split requirements and worked on model selection, preprocessing, augmentation and evaluation.",
+      "Developed detection, segmentation, image rectification, orientation, OCR and format-aware post-processing; prepared containerized execution and tested integration.",
+      "Developed video tracking, adaptive frame selection, recognition aggregation and vehicle-level duplicate suppression for an operational pilot.",
+      "Developed reference-free recapture detectors and investigated feature fusion and robustness."
+    ],
+    "related": ["alpr", "video-alpr", "recap"]
+  },
+  {
+    "id": "ai-model-developer-solution-architect",
+    "order": 3,
+    "title": "AI Model Developer & Solution Architect",
+    "date": "Jul 2025 – Mar 2026",
+    "organization": "Private Company · Dubai, UAE · Remote",
+    "summary": "Designed the AI architecture and model workflows for a commercially deployed B2B call intelligence platform.",
+    "contributions": [
+      "Built Python and LangGraph agents using memory, tool calling, contextual reasoning and structured outputs.",
+      "Developed model fine-tuning and evaluation workflows, including LLM-as-a-Judge, and optimized audio inference.",
+      "Investigated retrieval mechanisms and semantic search; collaborated with the engineering functions responsible for the broader platform."
+    ],
+    "related": ["commercial-agent"]
+  },
+  {
+    "id": "customer-service-audio-intelligence-analyst",
+    "order": 4,
+    "title": "Customer Service Audio Intelligence Analyst",
+    "date": "Jan 2025 – Jul 2025",
+    "organization": "Private Company · Dubai, UAE · Remote",
+    "summary": "Independently designed, developed and internally deployed English-language call intelligence software for structured quality and performance analysis.",
+    "contributions": [
+      "Built audio preprocessing, segmentation, FFT/STFT/LPC feature workflows and Whisper-based speech recognition.",
+      "Combined NLP, classical models and rule/LLM-based assessment; explored speaker and emotion analysis.",
+      "Implemented structured reporting and interactive analytics."
+    ],
+    "related": ["audio-intelligence"]
+  },
+  {
+    "id": "independent-programming-computer-science-instructor",
+    "order": 5,
+    "title": "Independent Programming & Computer Science Instructor",
+    "date": "Jan 2024 – Dec 2024",
+    "organization": "Self-Employed · Online",
+    "summary": "Designed and delivered approximately 26 group courses to an estimated 500–600 learners in programming and mathematical foundations of AI.",
+    "contributions": [
+      "Taught Python and C# at beginner, intermediate and advanced levels; Django and ASP.NET at beginner and intermediate levels.",
+      "Taught probability and statistics and linear algebra for AI learners.",
+      "Developed curricula, programming projects, assignments, examinations and student assessments."
+    ],
+    "related": []
+  }
+]

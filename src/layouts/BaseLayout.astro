@@ -1,0 +1,90 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/editorial.css";
+import "../styles/explorer.css";
+import "../styles/content.css";
+import "../styles/responsive.css";
+import Navigation from "../components/layout/Navigation.astro";
+import Footer from "../components/layout/Footer.astro";
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Ebrahem Alwasti — AI/ML Engineer &amp; Technical Lead</title>
+    <meta
+      name="description"
+      content="Ebrahem Alwasti, hands-on AI/ML engineer and technical lead. Explore production computer vision, agentic AI, software engineering, independent medical AI research and technical leadership."
+    />
+    <link rel="canonical" href="https://ebrahemalwasti.github.io/portfolio/" />
+    <meta property="og:type" content="profile" /><meta
+      property="og:title"
+      content="Ebrahem Alwasti | AI/ML Engineer & Technical Lead"
+    /><meta
+      property="og:description"
+      content="Applied AI systems, engineering case studies, research and technical leadership."
+    /><meta property="og:url" content="https://ebrahemalwasti.github.io/portfolio/" />
+    <meta name="twitter:card" content="summary" /><meta
+      name="twitter:title"
+      content="Ebrahem Alwasti | Engineering portfolio"
+    /><meta
+      name="twitter:description"
+      content="Computer vision, agentic AI, research and technical leadership."
+    />
+    <link rel="icon" href={import.meta.env.BASE_URL + "favicon.svg"} />
+    <script is:inline type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://ebrahemalwasti.github.io/portfolio/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Ebrahem Alwasti",
+          "url": "https://ebrahemalwasti.github.io/portfolio/",
+          "jobTitle": "AI Team Lead",
+          "sameAs": [
+            "https://www.linkedin.com/in/ebrahem-alwasti/",
+            "https://github.com/ebrahemalwasti"
+          ],
+          "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Computer Vision",
+            "Deep Learning",
+            "Agentic AI",
+            "Software Engineering",
+            "Medical AI"
+          ],
+          "worksFor": { "@type": "Organization", "name": "Smart Software Services" }
+        }
+      }
+    </script>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("ea-theme");
+        document.documentElement.dataset.theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch {
+        /* Storage can be disabled. */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main" class="main"><slot /><Footer /></main>
+    <script>
+      import { initialize } from "../features/initialize";
+      initialize();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import RelatedProjects from "../ui/RelatedProjects.astro";
+interface Props {
+  entry: CollectionEntry<"experience">;
+  titles: ReadonlyMap<string, string>;
+}
+const { entry, titles } = Astro.props;
+const e = entry.data;
+---
+
+<article class="job">
+  <div class="job-top"><h3>{e.title}</h3><span class="date">{e.date}</span></div>
+  <p class="org">{e.organization}</p><p>{e.summary}</p>
+  <details>
+    <summary>Responsibilities &amp; contributions</summary><ul>
+      {e.contributions.map((item) => <li>{item}</li>)}
+    </ul>
+  </details>
+  <RelatedProjects related={e.related} {titles} />
+</article>

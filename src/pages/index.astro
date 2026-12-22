@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/sections/Hero.astro";
+import About from "../components/sections/About.astro";
+import Experience from "../components/sections/Experience.astro";
+import ProjectExplorer from "../components/sections/ProjectExplorer.astro";
+import Expertise from "../components/sections/Expertise.astro";
+import Research from "../components/sections/Research.astro";
+import Leadership from "../components/sections/Leadership.astro";
+import Education from "../components/sections/Education.astro";
+import EngineeringApproach from "../components/sections/EngineeringApproach.astro";
+import Resume from "../components/sections/Resume.astro";
+import Contact from "../components/sections/Contact.astro";
+import { ordered, validateRelationships } from "../lib/content";
+const projects = ordered(await getCollection("projects"));
+const experience = ordered(await getCollection("experience"));
+const skills = ordered(await getCollection("skills"));
+validateRelationships(projects, [...projects, ...experience, ...skills]);
+const titles = new Map(projects.map((project) => [project.id, project.data.title]));
+---
+
+<BaseLayout>
+  <Hero {projects} />
+  <About />
+  <Experience {experience} {titles} />
+  <ProjectExplorer {projects} {titles} />
+  <Expertise {skills} {titles} />
+  <Research />
+  <Leadership />
+  <Education />
+  <EngineeringApproach />
+  <Resume />
+  <Contact />
+</BaseLayout>

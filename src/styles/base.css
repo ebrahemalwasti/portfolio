@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 22px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 var(--sans);
+  overflow-wrap: break-word;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin-top: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: clamp(2rem, 3vw, 3.15rem);
+  margin: 0 0 18px;
+}
+h3 {
+  font-size: 1.4rem;
+  margin: 0 0 9px;
+}
+h4 {
+  font-size: 1.08rem;
+  margin: 0 0 10px;
+}
+p {
+  margin: 0 0 17px;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+ul {
+  padding-left: 1.25rem;
+}
+li + li {
+  margin-top: 6px;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--accentStrong);
+  color: white;
+}
+[hidden] {
+  display: none !important;
+}
+.muted,
+.lead {
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--mono);
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-200%);
+  padding: 11px 18px;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+}
+.skip:focus {
+  transform: none;
+}

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SkillGroup from "../skills/SkillGroup.astro";
+import { uniqueSorted } from "../../lib/content";
+interface Props {
+  skills: CollectionEntry<"skills">[];
+  titles: ReadonlyMap<string, string>;
+}
+const { skills, titles } = Astro.props;
+const domains = uniqueSorted(skills.map((p) => p.data.domain));
+---
+
+<section class="section" id="expertise">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="eyebrow">Technical expertise</p><h2>Tools, methods and technical domains.</h2><p
+        class="lead"
+      >
+        A cross-project inventory of practical experience, academic work and methods explored during
+        research. Research exposure is distinguished from confirmed deployed systems.
+      </p>
+    </header>
+    <div class="skill-tools" id="skill-tools" hidden>
+      <div class="field">
+        <label for="skill-search">Find a skill</label><input
+          id="skill-search"
+          type="search"
+          placeholder="Search tools, methods or domains"
+        />
+      </div><div class="field">
+        <label for="skill-domain">Domain</label><select id="skill-domain"
+          ><option value="">All domains</option>{
+            domains.map((domain) => <option>{domain}</option>)
+          }</select
+        >
+      </div><button class="plain" id="reset-skills">Clear</button>
+    </div><p class="muted" role="status" id="skill-count" hidden></p>
+
+    {skills.map((entry) => <SkillGroup {entry} {titles} />)}
+
+    <p class="empty" id="no-skills" hidden>No matching skill groups.</p>
+  </div>
+</section>

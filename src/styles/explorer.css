@@ -1,0 +1,230 @@
+/* Explorer */
+.filters {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 11px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+.filter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 18px;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.plain {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 7px 0;
+  font-weight: 650;
+  font-size: 13px;
+  min-height: 42px;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.project {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--panel);
+  overflow: hidden;
+  scroll-margin-top: 12px;
+  min-width: 0;
+}
+.project:has(details[open]) {
+  grid-column: 1/-1;
+  border-color: var(--accent);
+}
+.project-head {
+  padding: 22px 23px 0;
+}
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.category {
+  color: var(--muted);
+  font: 12px/1.4 var(--mono);
+}
+.status {
+  color: var(--teal);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.project h3 {
+  font-size: 1.38rem;
+  line-height: 1.2;
+}
+.project .context {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+.project-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 47px;
+}
+.project .chips {
+  margin-bottom: 14px;
+}
+.project details > summary {
+  margin: 0;
+  padding: 13px 23px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+}
+.project details > summary::-webkit-details-marker {
+  display: none;
+}
+.project details > summary:after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+}
+.project details[open] > summary:after {
+  content: "−";
+}
+.project details > summary:hover {
+  background: var(--elev);
+}
+.case {
+  padding: 22px 23px 27px;
+  border-top: 1px solid var(--line);
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 29px;
+  margin-top: 26px;
+}
+.case-grid p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.case-grid h4 {
+  color: var(--text);
+  margin-bottom: 9px;
+}
+.diagram {
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 16px 14px;
+  margin: 0;
+}
+.diagram svg {
+  width: 100%;
+  height: auto;
+}
+.diagram figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 6px 0;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+.diagram .endpoint {
+  fill: var(--subtle);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.diagram .edge {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+}
+.diagram .node-label {
+  fill: var(--text);
+  font: 600 13px var(--sans);
+}
+.diagram .node-step {
+  fill: var(--teal);
+  font: 11px var(--mono);
+}
+.diagram-mobile {
+  display: none !important;
+}
+.case .related {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 24px;
+}
+.empty {
+  border: 1px dashed var(--line);
+  padding: 32px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.public-links {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.link-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 22px;
+}
+.link-list a {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}

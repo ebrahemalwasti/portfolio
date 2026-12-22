@@ -1,0 +1,35 @@
+---
+import navigation from "../../content/navigation.json";
+---
+
+<header class="side">
+  <a class="brand" href="#home"
+    ><span class="mark" aria-hidden="true">EA</span><span
+      >Ebrahem Alwasti<small>Engineering portfolio</small></span
+    ></a
+  >
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    {
+      navigation.map((entry, index) => (
+        <a href={`#${entry.id}`} aria-current={index === 0 ? "location" : undefined}>
+          {entry.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="side-bottom">
+    <button class="theme" id="theme" aria-label="Color theme Light"
+      ><span class="theme-text">Color theme</span><span id="theme-label">Light</span></button
+    ><button
+      class="menu"
+      id="menu"
+      aria-expanded="false"
+      aria-controls="nav"
+      aria-label="Menu: Open navigation">Menu</button
+    ><div class="side-social">
+      <a href="https://github.com/ebrahemalwasti">GitHub ↗</a><a
+        href="https://www.linkedin.com/in/ebrahem-alwasti/">LinkedIn ↗</a
+      >
+    </div>
+  </div>
+</header>
