@@ -1,0 +1,124 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  steps: string[];
+  caption: string;
+}
+const { id, title, steps, caption } = Astro.props;
+function wrapLabel(step: string, vertical: boolean): string[] {
+  if (vertical || step.length <= 19 || !step.includes(" ")) return [step];
+  const words = step.split(" ");
+  let best = 1;
+  let difference = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const candidate = Math.abs(
+      words.slice(0, i).join(" ").length - words.slice(i).join(" ").length,
+    );
+    if (candidate < difference) {
+      difference = candidate;
+      best = i;
+    }
+  }
+  return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+}
+const layouts = [false, true].map((vertical) => {
+  const suffix = vertical ? "m" : "d";
+  const width = vertical ? 280 : 850;
+  const height = vertical ? steps.length * 72 - 8 : 116;
+  const boxWidth = vertical ? 250 : (width - 20 - (steps.length - 1) * 20) / steps.length;
+  const boxHeight = vertical ? 51 : 77;
+  const nodes = steps.map((step, i) => {
+    const x = vertical ? 15 : 10 + i * (boxWidth + 20);
+    const y = vertical ? i * 72 + 3 : 18;
+    const lines = wrapLabel(step, vertical);
+    const labelY = vertical ? y + 31 : y + 46 - (lines.length - 1) * 6;
+    return {
+      x,
+      y,
+      lines,
+      labelY,
+      endpoint: i === 0 || i === steps.length - 1,
+      edge:
+        i < steps.length - 1
+          ? vertical
+            ? `M${width / 2} ${y + boxHeight}V${y + 69}`
+            : `M${x + boxWidth} ${y + boxHeight / 2}H${x + boxWidth + 17}`
+          : null,
+      index: i + 1,
+    };
+  });
+  return { vertical, suffix, width, height, boxWidth, boxHeight, nodes };
+});
+---
+
+<figure class="diagram">
+  {
+    layouts.map((layout) => {
+      const prefix = `${id}-${layout.suffix}`;
+      return (
+        <svg
+          class={layout.vertical ? "diagram-mobile" : "diagram-desktop"}
+          viewBox={`0 0 ${layout.width} ${layout.height}`}
+          role="img"
+          aria-labelledby={`${prefix}-title ${prefix}-desc`}
+        >
+          <title id={`${prefix}-title`}>{title}: conceptual architecture</title>
+          <desc id={`${prefix}-desc`}>{steps.join(", then ")}</desc>
+          <defs>
+            <marker
+              id={`${prefix}-arrow`}
+              markerWidth="6"
+              markerHeight="6"
+              refX="5"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0 0L6 3L0 6Z" fill="var(--accent)" />
+            </marker>
+          </defs>
+          {layout.nodes.map((node) => (
+            <>
+              {node.edge && (
+                <path d={node.edge} class="edge" marker-end={`url(#${prefix}-arrow)`} />
+              )}
+              <rect
+                x={node.x}
+                y={node.y}
+                width={layout.boxWidth}
+                height={layout.boxHeight}
+                rx="7"
+                class={node.endpoint ? "endpoint" : "node"}
+              />
+              {layout.vertical ? (
+                <text x={node.x + 12} y={node.y + 20} class="node-step">
+                  0{node.index}
+                </text>
+              ) : (
+                <text
+                  x={node.x + layout.boxWidth / 2}
+                  y={node.y + 21}
+                  text-anchor="middle"
+                  class="node-step"
+                >
+                  0{node.index}
+                </text>
+              )}
+              {node.lines.map((line, i) => (
+                <text
+                  x={node.x + layout.boxWidth / 2}
+                  y={node.labelY + i * 15}
+                  text-anchor="middle"
+                  class="node-label"
+                >
+                  {line}
+                </text>
+              ))}
+            </>
+          ))}
+        </svg>
+      );
+    })
+  }
+  <figcaption>{caption}</figcaption>
+</figure>

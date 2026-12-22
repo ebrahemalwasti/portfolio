@@ -1,0 +1,560 @@
+[
+  {
+    "id": "alpr",
+    "order": 1,
+    "featured": true,
+    "title": "Automatic License Plate Recognition",
+    "category": "Computer Vision",
+    "categories": ["Computer Vision", "Deep Learning", "Production AI"],
+    "maturity": "Production",
+    "context": "Smart Software Services · May 2026 – present",
+    "summary": "An end-to-end vision system for recognizing license plates from still images, including localization, geometric correction and format-aware reading.",
+    "technologies": ["Python", "YOLO", "OpenCV", "PyTorch", "OCR", "FastAPI", "Docker"],
+    "diagram": [
+      "Image input",
+      "Detect & segment",
+      "Rectify & enhance",
+      "Orient & read",
+      "Validate & return"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Problem & ownership",
+        "body": "Designed the AI pipeline, selected model architectures, defined annotation and dataset split requirements, and developed and evaluated recognition models. Contributed to software integration and the team's initial production deployment in August 2026, following an experimental release in July."
+      },
+      {
+        "title": "Vision pipeline",
+        "body": "Use detection and instance segmentation to isolate the plate, then apply perspective and orientation correction to normalize the crop. Enhancement is selected to support legibility; plate-type-specific OCR and format-aware post-processing convert visual evidence into a structured reading."
+      },
+      {
+        "title": "Data & model engineering",
+        "body": "Developed preprocessing and augmentation workflows for varied orientation, illumination and image quality. Evaluated detection, segmentation, classification and recognition stages separately to identify where failures propagate through the pipeline."
+      },
+      {
+        "title": "Integration & evaluation",
+        "body": "Developed inference APIs, prepared containerized execution, and conducted functional, integration and performance testing. Evaluation considers localization, recognition correctness and end-to-end response behavior. Model and software choices are balanced against deployment requirements rather than benchmark accuracy alone."
+      },
+      {
+        "title": "Outcome",
+        "body": "Initial production deployment achieved in August 2026. Ongoing work focuses on failure cases, generalization and operational refinement."
+      }
+    ],
+    "related": ["video-alpr", "recap", "realorscreen"]
+  },
+  {
+    "id": "recap",
+    "order": 2,
+    "featured": true,
+    "title": "Screen Recapture Detection",
+    "category": "Computer Vision",
+    "categories": ["Computer Vision", "Deep Learning", "Research"],
+    "maturity": "Operational evaluation",
+    "context": "Smart Software Services · 2026",
+    "summary": "Reference-free image forensics: distinguish genuine photographs from images recaptured from a display under varying acquisition conditions.",
+    "technologies": ["Python", "PyTorch", "OpenCV", "CNNs", "FFT", "Feature fusion"],
+    "diagram": ["Image", "Spatial cues", "Frequency cues", "Deep features", "Fuse & classify"],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Problem & ownership",
+        "body": "Developed reference-free recapture detection models and contributed to data engineering, model selection, robustness experiments and evaluation. The challenge is that capture conditions, devices and image transformations can obscure the distinction."
+      },
+      {
+        "title": "Approach",
+        "body": "Investigated spatial image artifacts, frequency-domain representations and learned visual features. Deep models and feature-engineering approaches are compared rather than assuming that a single artifact is universally reliable."
+      },
+      {
+        "title": "Robustness research",
+        "body": "DualRobust is a controlled experimental workstream within Recap, comparing baseline and feature-fusion approaches under blur. It examines the trade-off between clean-image performance and robustness, alongside domain generalization and error analysis."
+      },
+      {
+        "title": "Evaluation & trade-offs",
+        "body": "Account for class imbalance, capture variability and uncertainty near decision thresholds. Use controlled comparisons and human evaluation to investigate disagreement; results remain specific to the tested conditions."
+      },
+      {
+        "title": "Related work",
+        "body": "RealOrScreen supports structured human classification and comparison to model predictions. Recap remains in operational evaluation; the controlled experiments are not a claim of production superiority."
+      }
+    ],
+    "related": ["realorscreen", "alpr", "video-alpr"]
+  },
+  {
+    "id": "video-alpr",
+    "order": 3,
+    "featured": true,
+    "title": "Video-Based ALPR",
+    "category": "Computer Vision",
+    "categories": ["Computer Vision", "Deep Learning"],
+    "maturity": "Operational pilot",
+    "context": "Smart Software Services · 2026",
+    "summary": "Extend image recognition across a temporal sequence, using tracking and frame selection to form vehicle-level plate readings.",
+    "technologies": ["Python", "OpenCV", "FFmpeg", "YOLO", "Tracking", "OCR"],
+    "diagram": [
+      "Video ingest",
+      "Detect & track",
+      "Score frames",
+      "Recognize",
+      "Aggregate & deduplicate"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Ownership",
+        "body": "Developed multi-object tracking, adaptive frame selection, temporal OCR aggregation and vehicle-level duplicate suppression. Integrated the image ALPR pipeline and contributed to pilot testing."
+      },
+      {
+        "title": "Temporal design",
+        "body": "Track objects across frames, select useful observations based on frame quality, and aggregate recognition hypotheses over time. This avoids treating every frame as a separate event and reduces dependence on a single poor crop."
+      },
+      {
+        "title": "Research alternatives",
+        "body": "Investigated tracking and association methods, frame registration, and multi-frame enhancement as possible ways to handle blur, occlusion and moving vehicles. These alternatives are not all deployed components."
+      },
+      {
+        "title": "Evaluation & outcome",
+        "body": "Pilot testing examines track consistency, recognition quality across frames and duplicate events. The workflow reached an operational pilot; sustained performance depends on representative video conditions and deployment resources."
+      }
+    ],
+    "related": ["alpr", "recap"]
+  },
+  {
+    "id": "smartqa",
+    "order": 4,
+    "featured": true,
+    "title": "SmartQA · Agentic software quality",
+    "category": "Agentic AI",
+    "categories": ["Agentic AI", "Software Engineering"],
+    "maturity": "Pre-production",
+    "context": "Smart Software Services · Nov 2026 – present",
+    "summary": "AI-assisted test design and execution, with requirements interpretation, application exploration and human-approved test workflows.",
+    "technologies": ["Playwright", "Python", "LLMs", "Codex", "API testing", "Appium"],
+    "diagram": [
+      "Requirements",
+      "Explore & draft",
+      "Human review",
+      "Execute tests",
+      "Evidence & report"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Scope & ownership",
+        "body": "Contributed to the product concept and architecture, lead technical planning and development, participate directly in implementation, review testing outcomes and evaluate agent and automation alternatives."
+      },
+      {
+        "title": "Workflow",
+        "body": "Ingest requirements and project context, explore applications, generate candidate test cases and allow users to review or modify them before execution. Collect structured evidence, classify outcomes and prepare defect reports."
+      },
+      {
+        "title": "Technical implementation",
+        "body": "Web and API workflows have reached functional evaluation using Playwright-based exploration and execution. Agentic tooling supports requirements reasoning, test generation and reporting. Android automation with Appium and device tooling is a development workstream."
+      },
+      {
+        "title": "Quality & risk",
+        "body": "The system must distinguish a failed assertion from a blocked test or an uncertain product requirement. Human approval, reproducible execution and evidence traceability matter more than unqualified pass rates. Self-healing and failure diagnosis are investigated capabilities."
+      },
+      {
+        "title": "Status",
+        "body": "Functional web/API evaluation demonstrated; mobile development and broader production acceptance remain ongoing."
+      }
+    ],
+    "related": ["realorscreen", "commercial-agent", "personal-assistant"]
+  },
+  {
+    "id": "realorscreen",
+    "order": 5,
+    "featured": true,
+    "title": "RealOrScreen · Human validation",
+    "category": "Software Engineering",
+    "categories": ["Software Engineering", "Research"],
+    "maturity": "Operational evaluation",
+    "context": "Smart Software Services · Recap workstream",
+    "summary": "An internal evaluation platform designed to study human image classification, consistency and human–AI disagreement.",
+    "technologies": [
+      "Python",
+      "Data engineering",
+      "Human evaluation",
+      "Statistics",
+      "Software architecture"
+    ],
+    "diagram": [
+      "Dataset ingest",
+      "Evaluation session",
+      "Classify & review",
+      "Compare judgments",
+      "Analyze & report"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Ownership",
+        "body": "Designed the platform architecture, contributed to full-stack implementation, coordinated development and defined evaluator workflows."
+      },
+      {
+        "title": "Evaluation experience",
+        "body": "Organizes image samples into controlled evaluation sessions, captures classifications and supports repeat-sample consistency checks. Reference handling allows evaluation designs to account for the availability of supporting images."
+      },
+      {
+        "title": "Analysis",
+        "body": "Supports comparison of human judgments with model predictions, disagreement analysis, consistency measurement and structured reporting. These are evaluation capabilities; a final human study result is not asserted."
+      },
+      {
+        "title": "Purpose",
+        "body": "Provides an operational internal tool for Recap research rather than a separate image classifier. Published architecture is conceptual; proprietary datasets and operational configurations are not disclosed."
+      }
+    ],
+    "related": ["recap", "smartqa"]
+  },
+  {
+    "id": "pharmamind-x",
+    "order": 6,
+    "featured": true,
+    "title": "PharmaMind.X · Molecular graph AI",
+    "category": "Medical AI",
+    "categories": ["Medical AI", "Deep Learning", "Research"],
+    "maturity": "Research prototype",
+    "context": "Independent · Jun 2025 – Mar 2026; ecosystem development continues",
+    "summary": "A functional research MVP for drug–drug interaction prediction using learned molecular graph representations.",
+    "technologies": ["Python", "PyTorch Geometric", "RDKit", "GIN", "FastAPI", "React", "SQLite"],
+    "diagram": [
+      "Drug entities",
+      "Molecular graphs",
+      "GIN encoder",
+      "Pair representation",
+      "Interaction output"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Role & purpose",
+        "body": "Founder, technical lead and sole technical developer, collaborating with a pharmacist for domain interpretation. The project explores whether molecular graph representations can support pairwise interaction classification and explainable pharmaceutical intelligence."
+      },
+      {
+        "title": "Implemented architecture",
+        "body": "Resolve medication entities to active ingredients and molecular representations. Build atom/bond graphs using RDKit and use a Graph Isomorphism Network with graph pooling to encode each drug. Combine representations for interaction classification and structured outputs."
+      },
+      {
+        "title": "Software",
+        "body": "Developed a Python/FastAPI application with Pydantic, SQLite, PyTorch Geometric and a React-based interface. The MVP connects molecular inference with medication input workflows and interpretable output presentation."
+      },
+      {
+        "title": "Research depth",
+        "body": "Explored GCN, GAT, message passing, graph transformers and higher-order polypharmacy modeling as alternatives or future directions. Biomedical knowledge graphs, embeddings and retrieval methods are research topics, not a claim that every approach is implemented."
+      },
+      {
+        "title": "Evaluation & limitations",
+        "body": "Academic and later development experiments have different protocols; independent drug-level separation and reproducibility require further review. The system is a research MVP, not a clinically validated or approved medical device."
+      }
+    ],
+    "related": ["surgiguard", "pharmamind-platform", "mri"]
+  },
+  {
+    "id": "audio-intelligence",
+    "order": 7,
+    "featured": false,
+    "title": "Customer Service Audio Intelligence",
+    "category": "Agentic AI",
+    "categories": ["Agentic AI", "Production AI"],
+    "maturity": "Internal production",
+    "context": "Private company · Remote, Dubai · Jan – Jul 2025",
+    "summary": "Automated analysis of English-language customer-service recordings into structured assessment and reporting.",
+    "technologies": ["Python", "Whisper", "FFT", "STFT", "NLP", "scikit-learn"],
+    "diagram": [
+      "Audio",
+      "Signal preprocessing",
+      "Transcription",
+      "NLP & scoring",
+      "Structured report"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Ownership",
+        "body": "Independently designed, developed and deployed the internal software. Responsibilities covered audio processing, model workflows, backend integration and reporting."
+      },
+      {
+        "title": "Signal & language processing",
+        "body": "Audio preprocessing included segmentation and signal features such as FFT/STFT and LPC. Speech recognition with Whisper-based workflows turned audio into text; NLP supported contextual and lexical analysis."
+      },
+      {
+        "title": "Assessment",
+        "body": "Combined classical ML, rule-based analysis and LLM-based evaluation approaches. Investigated speaker separation and emotion-related representations as part of the broader speech intelligence workflow."
+      },
+      {
+        "title": "Outcome",
+        "body": "The system entered internal operational use with structured results and interactive reporting. Evaluation criteria, recordings and organization-specific details remain private."
+      }
+    ],
+    "related": ["commercial-agent"]
+  },
+  {
+    "id": "commercial-agent",
+    "order": 8,
+    "featured": false,
+    "title": "Commercial Call Intelligence Agent",
+    "category": "Agentic AI",
+    "categories": ["Agentic AI", "Production AI"],
+    "maturity": "Commercial deployment",
+    "context": "Private company · Remote, Dubai · Jul 2025 – Mar 2026",
+    "summary": "A B2B extension of the earlier internal speech intelligence system, built around agentic reasoning and model workflows.",
+    "technologies": ["Python", "LangGraph", "LLMs", "Hugging Face", "Whisper", "PyTorch", "RAG"],
+    "diagram": [
+      "Audio & context",
+      "Language models",
+      "Agent & tools",
+      "Validate outputs",
+      "Integration"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Ownership",
+        "body": "Designed the AI architecture and model-development workflows within a commercial platform team. Coordinated with broader software engineering functions; did not own the complete commercial backend."
+      },
+      {
+        "title": "Agent design",
+        "body": "Built Python and LangGraph workflows for contextual conversation assessment, memory, tool calling, multi-step decisions and validated structured outputs. Developed prompt engineering, fine-tuning and LLM-as-a-Judge evaluation workflows."
+      },
+      {
+        "title": "Performance & research",
+        "body": "Optimized audio inference and explored batch and concurrent processing. Evaluated model alternatives and investigated semantic retrieval, embeddings, FAISS/Qdrant and RAG. These technologies span implementation and investigation, not a single confirmed production stack."
+      },
+      {
+        "title": "Outcome",
+        "body": "The commercial solution reached operational deployment. Qualitative results were positive; client identities, volumes and business metrics are not published."
+      }
+    ],
+    "related": ["audio-intelligence", "smartqa", "personal-assistant"]
+  },
+  {
+    "id": "surgiguard",
+    "order": 9,
+    "featured": false,
+    "title": "SurgiGuard · Perioperative AI",
+    "category": "Medical AI",
+    "categories": ["Medical AI", "Research"],
+    "maturity": "Ongoing research",
+    "context": "Syrian Virtual University graduation project · Apr 2026 – present",
+    "summary": "Research into clinician-oriented perioperative medication management and evidence-grounded decision support.",
+    "technologies": ["Python", "Medical AI", "GNNs", "Evidence retrieval", "Risk modeling"],
+    "diagram": [
+      "Clinical context",
+      "Medication entities",
+      "Retrieve evidence",
+      "Assess risks",
+      "Clinician review"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation · proposed research direction",
+    "sections": [
+      {
+        "title": "Research problem",
+        "body": "Medication decisions around surgery depend on patient conditions, medication history, procedure context, anesthesia-related considerations and evidence quality."
+      },
+      {
+        "title": "Role & objective",
+        "body": "Lead engineering research and development in collaboration with pharmaceutical expertise. Investigate structured clinical inputs, medication interaction risk, contraindications and therapeutic alternatives."
+      },
+      {
+        "title": "Proposed architecture",
+        "body": "The conceptual workflow connects medication resolution, procedure context, biomedical evidence retrieval, risk assessment and reasoned output. Graph intelligence, biomedical language models and probabilistic models are research alternatives, not a finalized or validated architecture."
+      },
+      {
+        "title": "Evaluation direction",
+        "body": "Study evidence traceability, context sensitivity, uncertainty representation and safety of outputs; plan clinically meaningful evaluation with domain experts. Clinical acceptance and final model performance are not established."
+      },
+      {
+        "title": "Status",
+        "body": "Active graduation research, intended to support—not replace—clinical judgment."
+      }
+    ],
+    "related": ["pharmamind-x", "pharmamind-platform", "mri"]
+  },
+  {
+    "id": "pharmamind-platform",
+    "order": 10,
+    "featured": false,
+    "title": "PharmaMind Platform · Digital healthcare",
+    "category": "Medical AI",
+    "categories": ["Medical AI", "Software Engineering"],
+    "maturity": "Prototype",
+    "context": "Independent · Jul 2026 – present",
+    "summary": "A connected medication-management product prototype for physicians, pharmacists and patients.",
+    "technologies": ["Python", "FastAPI", "React", "Medication systems", "Product architecture"],
+    "diagram": [
+      "Physician workflow",
+      "Medication search",
+      "DDI screening",
+      "Prescription prototype",
+      "Pharmacist workflow"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Product & ownership",
+        "body": "Founder, product architect and sole technical developer; define product requirements, architecture, roadmap and implementation in collaboration with a pharmacist."
+      },
+      {
+        "title": "Implemented prototype components",
+        "body": "Physician authentication and dashboards, pharmacist dashboard, medication autocomplete, drug interaction screening and integration with the PharmaMind.X engine. Also developed prototype administrative features."
+      },
+      {
+        "title": "In development",
+        "body": "Electronic prescription creation, QR verification, prescription state management and patient portal are prototype-level components. SurgiGuard integration and digital signature functionality remain in development."
+      },
+      {
+        "title": "Governance direction",
+        "body": "Investigate controlled prescription lifecycle, role-based access, auditability and data protection. Implementation of security features does not establish independent security certification or compliance."
+      },
+      {
+        "title": "Status",
+        "body": "Integrated prototype and ongoing product development; no public clinical deployment or commercial adoption is claimed."
+      }
+    ],
+    "related": ["pharmamind-x", "surgiguard", "hospital"]
+  },
+  {
+    "id": "mri",
+    "order": 11,
+    "featured": false,
+    "title": "Explainable brain MRI classification",
+    "category": "Research",
+    "categories": ["Research", "Deep Learning"],
+    "maturity": "Unpublished research",
+    "context": "Independent research · Apr 2026",
+    "summary": "Experimental brain tumor classification combining residual transfer learning, visual attribution and linguistic confidence representation.",
+    "technologies": ["PyTorch", "ResNet18", "Grad-CAM", "Fuzzy inference", "Medical imaging"],
+    "diagram": [
+      "MRI image",
+      "Preprocess",
+      "ResNet18",
+      "Class prediction",
+      "Grad-CAM & fuzzy output"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Manuscript",
+        "body": "Sole author of the unpublished manuscript “Explainable Brain Tumor Classification from MRI Images Using Deep Residual Transfer Learning and Mamdani Fuzzy Inference for Clinical Decision Support.”"
+      },
+      {
+        "title": "Method",
+        "body": "Investigated classification of MRI images into glioma, meningioma, pituitary tumor and no tumor using ImageNet-pretrained ResNet18, a modified classifier head and fine-tuning. Grad-CAM provides visual attribution; Mamdani fuzzy inference maps confidence to linguistic categories."
+      },
+      {
+        "title": "Research interpretation",
+        "body": "Visual attributions show model-sensitive regions, not validated pathology localization. Fuzzy labels do not by themselves prove probabilistic calibration."
+      },
+      {
+        "title": "Limitations & next steps",
+        "body": "Dataset accounting, patient-level independence and validation/test separation require review. Further work should verify evaluation protocols, calibration and external generalization. Unpublished experimental research; no clinical validation."
+      }
+    ],
+    "related": ["surgiguard", "pharmamind-x"]
+  },
+  {
+    "id": "job-agent",
+    "order": 12,
+    "featured": false,
+    "title": "Job Search & Application Agent",
+    "category": "Intelligent Automation",
+    "categories": ["Intelligent Automation", "Agentic AI", "Software Engineering"],
+    "maturity": "Operational prototype",
+    "context": "Independent · Sep 2026 – present",
+    "summary": "An intelligent workflow that discovers opportunities, prepares application material and tracks the application lifecycle.",
+    "technologies": ["n8n", "OpenAI", "LLMs", "Persistent state", "Human approval"],
+    "diagram": ["Discover", "Match & prepare", "Review", "Authorize execution", "Track outcome"],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Scope",
+        "body": "Designed and developed a functional job-search lifecycle workflow including opportunity discovery, requirement extraction, candidate-profile matching and preparation of application materials."
+      },
+      {
+        "title": "Architecture",
+        "body": "Uses n8n orchestration, OpenAI integration, persistent context and database-backed records to support multi-step work and status tracking."
+      },
+      {
+        "title": "Human control",
+        "body": "A human can approve, modify or reject proposed application actions. Submission is authorized rather than automatic; the agent preserves state for follow-up and response handling."
+      },
+      {
+        "title": "Status",
+        "body": "Functional and operational experimentation. No formal success-rate or productivity claim."
+      }
+    ],
+    "related": ["personal-assistant", "commercial-agent"]
+  },
+  {
+    "id": "personal-assistant",
+    "order": 13,
+    "featured": false,
+    "title": "Personal AI Assistant",
+    "category": "Intelligent Automation",
+    "categories": ["Intelligent Automation", "Agentic AI", "Software Engineering"],
+    "maturity": "Ongoing development",
+    "context": "Independent · Oct 2026 – present",
+    "summary": "A personal automation system for contextual planning, professional communication and task coordination.",
+    "technologies": ["n8n", "OpenAI", "LLMs", "Persistent state", "Tool integration"],
+    "diagram": [
+      "Trigger",
+      "Retrieve context",
+      "Plan & draft",
+      "Human approval",
+      "Execute & record"
+    ],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Engineering focus",
+        "body": "Independently designed the agentic workflow, persistent context approach and orchestration for professional assistance."
+      },
+      {
+        "title": "Public architecture",
+        "body": "Generalized workflow separates scheduled or on-demand triggers, reasoning, proposed actions, human authorization and execution through permitted integrations."
+      },
+      {
+        "title": "Capabilities",
+        "body": "Supports summarization, draft preparation, planning and task organization. Database-backed state supports continuity across sessions."
+      },
+      {
+        "title": "Control & status",
+        "body": "An operational version is used while further development continues. Integration details, enterprise access and internal configurations are intentionally not published."
+      }
+    ],
+    "related": ["job-agent", "smartqa"]
+  },
+  {
+    "id": "hospital",
+    "order": 14,
+    "featured": false,
+    "title": "Integrated Hospital Management System",
+    "category": "Software Engineering",
+    "categories": ["Software Engineering"],
+    "maturity": "Academic project",
+    "context": "University of Damascus · 2023",
+    "summary": "A functional desktop application designed to coordinate hospital departments and the patient journey.",
+    "technologies": ["C#", ".NET", "Windows Forms", "SQL Server", "Database design"],
+    "diagram": ["Presentation", "Business logic", "Data access", "Relational database"],
+    "caption": "Conceptual workflow · simplified for public presentation",
+    "sections": [
+      {
+        "title": "Role",
+        "body": "Led a six-member academic development team. Owned application and relational database architecture, allocated tasks, coordinated module integration and participated in testing."
+      },
+      {
+        "title": "Design",
+        "body": "Used three-tier architecture to separate the Windows Forms presentation, business logic and data access. Designed SQL Server schemas and relationships for hospital administration, admission, patient records and departmental coordination."
+      },
+      {
+        "title": "Engineering trade-off",
+        "body": "Separation of concerns made independent module development and integration more manageable. Relational schema design supported consistent records across workflows."
+      },
+      {
+        "title": "Outcome",
+        "body": "Completed functional academic application for the diploma graduation project; not a deployed hospital system."
+      }
+    ],
+    "related": ["pharmamind-platform"]
+  }
+]

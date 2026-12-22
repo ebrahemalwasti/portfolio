@@ -1,0 +1,43 @@
+---
+const resumeUrl = import.meta.env.BASE_URL + "assets/documents/Ebrahem_Alwasti_CV_V4.pdf";
+const previewUrl = import.meta.env.BASE_URL + "assets/images/resume-preview.png";
+---
+
+<section class="section" id="resume">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="eyebrow">Resume</p><h2>A concise professional profile.</h2>
+    </header><div class="resume-panel">
+      <div>
+        <h3>Ebrahem Alwasti — AI/ML Engineer</h3><p class="muted">
+          The two-page CV is designed for direct applications and recruiter review. The portfolio
+          provides the deeper engineering context, project maturity and research methodology behind
+          it.
+        </p><p class="mono muted" style="font-size:13px">V4.0 · PDF · December 2026</p><div
+          class="actions"
+          style="margin-top:18px"
+        >
+          <a
+            id="view-cv"
+            class="btn primary"
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer">View PDF ↗</a
+          ><a
+            id="download-cv"
+            class="btn ghost"
+            download="Ebrahem_Alwasti_CV_V4.pdf"
+            href={resumeUrl}>Download PDF ↓</a
+          >
+        </div>
+      </div>
+      <img
+        class="resume-preview real-preview"
+        src={previewUrl}
+        width="520"
+        height="735"
+        alt="First page of Ebrahem Alwasti’s two-page V4 resume."
+      />
+    </div>
+  </div>
+</section>

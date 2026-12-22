@@ -1,0 +1,13 @@
+---
+interface Props {
+  related: string[];
+  titles: ReadonlyMap<string, string>;
+  label?: boolean;
+}
+const { related, titles, label = false } = Astro.props;
+---
+
+<div class="related">
+  {label && <strong>Related work:</strong>}
+  {related.map((id) => <a href={`#${id}`}>{titles.get(id)} →</a>)}
+</div>

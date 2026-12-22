@@ -1,0 +1,106 @@
+[
+  {
+    "id": "programming",
+    "order": 1,
+    "domain": "Programming",
+    "core": "Python · C# · SQL · JavaScript · HTML/CSS · Bash · PowerShell",
+    "study": "C · C++ · Java · TypeScript · PL/SQL",
+    "related": ["alpr", "recap", "video-alpr"]
+  },
+  {
+    "id": "machine-learning",
+    "order": 2,
+    "domain": "Machine learning",
+    "core": "scikit-learn · classification · SVM · logistic regression · feature engineering · model evaluation",
+    "study": "KNN · Naive Bayes · Isolation Forest · t-SNE · UMAP",
+    "related": ["audio-intelligence"]
+  },
+  {
+    "id": "deep-learning",
+    "order": 3,
+    "domain": "Deep learning",
+    "core": "PyTorch · Torchvision · TensorFlow · Keras · transfer learning · CNNs · Transformers",
+    "study": "PaddlePaddle · timm · Vision Transformers · ConvNeXt",
+    "related": ["alpr", "recap", "commercial-agent"]
+  },
+  {
+    "id": "vision-ocr",
+    "order": 4,
+    "domain": "Vision & OCR",
+    "core": "YOLO · OpenCV · image segmentation · perspective rectification · image enhancement · OCR · augmentation",
+    "study": "EfficientDet · PaddleOCR · EasyOCR · DenseNet · MobileNet · EfficientNet · DINO · Swin",
+    "related": ["alpr", "recap", "video-alpr"]
+  },
+  {
+    "id": "video-intelligence",
+    "order": 5,
+    "domain": "Video intelligence",
+    "core": "FFmpeg · tracking · frame quality · temporal analysis · recognition aggregation",
+    "study": "PyAV · DeepSORT · BoT-SORT · OC-SORT · StrongSORT · FairMOT · RAFT · BasicVSR · ESRGAN · VRT",
+    "related": ["alpr", "recap", "video-alpr"]
+  },
+  {
+    "id": "speech-signal-processing",
+    "order": 6,
+    "domain": "Speech & signal processing",
+    "core": "Whisper · Faster-Whisper · FFT · STFT · LPC · audio segmentation · speech recognition",
+    "study": "SpeechRecognition · PyDub · SoundFile · Torchaudio · diarization",
+    "related": ["recap", "audio-intelligence", "commercial-agent"]
+  },
+  {
+    "id": "nlp-agentic-systems",
+    "order": 7,
+    "domain": "NLP & agentic systems",
+    "core": "LangGraph · BERT · RoBERTa · Hugging Face · OpenAI · tool calling · structured outputs · fine-tuning · LLM evaluation",
+    "study": "Gemini · Qwen · ClinicalBERT · MedGemma · Sentence Transformers · NLTK · spaCy · RAG · GraphRAG · FAISS · Qdrant",
+    "related": ["smartqa", "commercial-agent", "job-agent"]
+  },
+  {
+    "id": "graph-learning-explainability",
+    "order": 8,
+    "domain": "Graph learning & explainability",
+    "core": "PyTorch Geometric · RDKit · GIN · SMILES · graph pooling · Grad-CAM · Mamdani fuzzy inference",
+    "study": "GCN · GAT · MPNN · RGCN · HGNN · graph transformers · DeepChem · PubChemPy · OWL · SPARQL · SHAP · LIME · GNNExplainer",
+    "related": ["pharmamind-x", "mri"]
+  },
+  {
+    "id": "research-quantitative-methods",
+    "order": 9,
+    "domain": "Research & quantitative methods",
+    "core": "NumPy · Pandas · SciPy · Matplotlib · Seaborn · probability · statistics · linear algebra · experimental design",
+    "study": "ROC-AUC · precision/recall · F1 · confusion matrices · calibration · subgroup and robustness analysis",
+    "related": ["realorscreen"]
+  },
+  {
+    "id": "software-databases",
+    "order": 10,
+    "domain": "Software & databases",
+    "core": "FastAPI · REST · Pydantic · Django · ASP.NET · .NET · React · SQLite · SQL Server · relational design",
+    "study": "GraphQL · SOAP · Swagger · WebSockets · Node.js · asyncio · Vite · Tailwind · PostgreSQL · MySQL · Oracle · MongoDB",
+    "related": ["alpr", "pharmamind-x", "pharmamind-platform"]
+  },
+  {
+    "id": "testing-automation",
+    "order": 11,
+    "domain": "Testing & automation",
+    "core": "Playwright · web/API testing · n8n · Codex · human-in-the-loop authorization · regression testing",
+    "study": "UiAutomator2 · ADB · Postman · Newman · HTTPX · Requests · Locust · JMeter · k6 · MCP · OpenCode",
+    "related": ["smartqa", "job-agent", "personal-assistant"]
+  },
+  {
+    "id": "deployment-mlops",
+    "order": 12,
+    "domain": "Deployment & MLOps",
+    "core": "Docker · Linux · Git · CUDA · model serving · inference performance · containerized execution",
+    "study": "Docker Compose · Podman · ONNX Runtime · TensorRT · OpenVINO · torch.compile · MLflow · W&B · TensorBoard · GitHub Actions · GitLab CI/CD · Prometheus · Grafana",
+    "related": ["alpr"]
+  },
+  {
+    "id": "technical-leadership",
+    "order": 13,
+    "domain": "Technical leadership",
+    "core": "Technical planning · model and architecture selection · sprint management · task allocation · engineering reviews · training",
+    "study": "Scrum · business analysis · entrepreneurship · roadmap development",
+    "related": []
+  }
+]
