@@ -95,6 +95,14 @@ test("all public professional section text is preserved", async ({ browser, requ
     expect(actual?.[0]).toBe(entry[0]);
     if (entry[0] === "resume") {
       expect(actual?.[1]?.replace("View PDF ↗ ", "")).toBe(entry[1]);
+    } else if (entry[0] === "home") {
+      // Only the approved role wording and ALPR entry link differ from the historical hero.
+      expect(actual?.[1]).toBe(
+        entry[1]
+          ?.replace("AI/ML Engineer & Technical Lead", "AI/ML Engineer & AI Team Lead")
+          .replace("Explore my work", "View ALPR case study"),
+      );
+      await expect(current.locator("#home .actions a").first()).toHaveAttribute("href", "#alpr");
     } else expect(actual?.[1]).toBe(entry[1]);
   }
   await ctx.close();
