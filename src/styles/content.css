@@ -255,6 +255,7 @@
   align-items: center;
 }
 
+.prose p a,
 .education-row p a {
   text-decoration: underline;
   text-underline-offset: 0.23em;
