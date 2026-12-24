@@ -18,27 +18,25 @@ const p = project.data;
   data-maturity={p.maturity}
   data-featured={String(p.featured)}
 >
-  <div class="project-head">
-    <div class="project-meta">
-      <span class="category">{p.category}</span><span class="status">{p.maturity}</span>
-    </div>
-    <h3>{p.title}</h3>
-    <p class="context">{p.context}</p>
-    <p class="project-desc">{p.summary}</p>
-    <div class="chips" aria-label="Technologies and methods">
-      {p.technologies.map((technology) => <span class="chip">{technology}</span>)}
-    </div>
-  </div>
   <details>
-    <summary>Engineering case study</summary>
-    <div class="case">
+    <summary>
+      <span class="idx">{String(p.order).padStart(2, "0")}</span>
+      <span class="p-title">{p.title}</span>
+      <span class="category">{p.category}</span>
+      <span class="status">{p.maturity}</span>
+    </summary><div class="case">
+      <p class="context">{p.context}</p>
+      <p class="project-desc">{p.summary}</p>
+      <div class="chips" aria-label="Technologies and methods">
+        {p.technologies.map((technology) => <span class="chip">{technology}</span>)}
+      </div>
       <ArchitectureDiagram id={project.id} title={p.title} steps={p.diagram} caption={p.caption} />
       <div class="case-grid">
         {
           p.sections.map((section) => (
             <div>
               <>
-                <h4>{section.title}</h4>
+                <h3>{section.title}</h3>
                 <p>{section.body}</p>
               </>
             </div>
@@ -46,6 +44,9 @@ const p = project.data;
         }
       </div>
       <RelatedProjects related={p.related} {titles} label />
+      <div class="case-nav">
+        <a href="#projects">↑ Project index</a><a href="#selected">Selected work ↗</a>
+      </div>
     </div>
   </details>
 </article>

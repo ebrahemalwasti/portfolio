@@ -1,34 +1,47 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url("/assets/fonts/plex.woff2") format("woff2");
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
-  --bg: #0b101a;
-  --panel: #111a28;
-  --elev: #172233;
-  --text: #eff4fb;
-  --muted: #abb9cd;
-  --line: #2a384c;
-  --accent: #88a6ff;
-  --accentStrong: #234fdb;
-  --onAccent: #fff;
-  --teal: #74ddcc;
-  --subtle: #131f31;
-  --focus: #85f2dc;
-  --nav: 235px;
+  --bg: #0b0b10;
+  --panel: #121219;
+  --elev: #1c1a27;
+  --text: #f7f6fc;
+  --muted: #aaa9bc;
+  --line: #2a2935;
+  --accent: #bca6ff;
+  --accentStrong: #bca6ff;
+  --onAccent: #170e2f;
+  --teal: #c8b8ff;
+  --subtle: #1b182b;
+  --focus: #91e7ff;
   --r: 14px;
-  --max: 1180px;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --max: 1260px;
+  --sans: Manrope, Arial, sans-serif;
+  --mono: Plex, monospace;
+  --dot: #60e9b5;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f8f9fc;
+  --bg: #faf9fd;
   --panel: #fff;
-  --elev: #eef2f8;
-  --text: #142139;
-  --muted: #4f6077;
-  --line: #d5dfed;
-  --accent: #244eca;
-  --accentStrong: #224ad1;
-  --teal: #076d64;
-  --subtle: #e9f0fb;
-  --focus: #086b61;
+  --elev: #f1eefb;
+  --text: #171624;
+  --muted: #5c5b70;
+  --line: #dcdbe7;
+  --accent: #5836bd;
+  --accentStrong: #5632bb;
+  --onAccent: white;
+  --teal: #5534b5;
+  --subtle: #efebff;
+  --focus: #236a8b;
+  --dot: #008566;
 }

@@ -14,6 +14,13 @@ import Footer from "../components/layout/Footer.astro";
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <link
+      rel="preload"
+      href={import.meta.env.BASE_URL + "assets/fonts/manrope.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
     <title>Ebrahem Alwasti — AI/ML Engineer &amp; Technical Lead</title>
@@ -29,7 +36,23 @@ import Footer from "../components/layout/Footer.astro";
       property="og:description"
       content="Applied AI systems, engineering case studies, research and technical leadership."
     /><meta property="og:url" content="https://ebrahemalwasti.github.io/portfolio/" />
-    <meta name="twitter:card" content="summary" /><meta
+    <meta
+      property="og:image"
+      content="https://ebrahemalwasti.github.io/portfolio/assets/images/portfolio.jpg"
+    />
+    <meta property="og:image:width" content="1200" /><meta
+      property="og:image:height"
+      content="630"
+    />
+    <meta
+      property="og:image:alt"
+      content="Ebrahem Alwasti, AI/ML engineer and AI team lead, beside a luminous trefoil knot."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ebrahemalwasti.github.io/portfolio/assets/images/portfolio.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
       name="twitter:title"
       content="Ebrahem Alwasti | Engineering portfolio"
     /><meta
@@ -68,11 +91,7 @@ import Footer from "../components/layout/Footer.astro";
       try {
         const saved = localStorage.getItem("ea-theme");
         document.documentElement.dataset.theme =
-          saved === "dark" || saved === "light"
-            ? saved
-            : matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
+          saved === "dark" || saved === "light" ? saved : "dark";
       } catch {
         /* Storage can be disabled. */
       }

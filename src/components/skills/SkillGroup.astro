@@ -10,11 +10,13 @@ const s = entry.data;
 ---
 
 <article class="skill-group" data-domain={s.domain}>
-  <h3>{s.domain}</h3>
-  <div>
-    <p>{s.core}</p><p class="study">
-      <b>Related study &amp; methods:</b>
-      {s.study}
-    </p><RelatedProjects related={s.related} {titles} />
-  </div>
+  <details>
+    <summary>{s.domain}</summary>
+    <div>
+      <p>{s.core}</p><p class="study">
+        <b>Related study &amp; methods ·</b>
+        {s.study}
+      </p><RelatedProjects related={s.related} {titles} />
+    </div>
+  </details>
 </article>

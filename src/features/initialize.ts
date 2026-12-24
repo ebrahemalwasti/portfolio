@@ -1,3 +1,4 @@
+import { initForms } from "./forms";
 import { initTheme } from "./theme/theme";
 import { initNavigation } from "./navigation/navigation";
 import { initProjects } from "./explorer/projects";
@@ -11,4 +12,5 @@ export function initialize(): void {
   const clear = initProjects();
   initSkills();
   initDeepLinks(clear);
+  initForms();
 }

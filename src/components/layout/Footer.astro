@@ -1,5 +1,12 @@
+---
+import navigation from "../../content/navigation.json";
+---
+
 <footer class="footer">
   <div class="wrap">
-    <span>© 2026 Ebrahem Alwasti</span><a class="top-link" href="#home">Back to top ↑</a>
+    <nav aria-label="All sections">
+      {navigation.map((item) => <a href={"#" + item.id}>{item.label}</a>)}
+    </nav>
+    <div><span>© 2026 Ebrahem Alwasti</span><a class="top-link" href="#home">Back to top ↑</a></div>
   </div>
 </footer>

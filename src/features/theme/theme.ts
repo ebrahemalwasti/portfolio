@@ -12,7 +12,7 @@ export function initTheme(): void {
   const root = document.documentElement;
   const update = () => {
     const next = nextTheme(root.dataset.theme);
-    label.textContent = next === "light" ? "Light" : "Dark";
+    label.textContent = next === "light" ? "Switch to light theme" : "Switch to dark theme";
   };
   update();
   button.addEventListener("click", () => {

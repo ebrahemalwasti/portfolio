@@ -2,7 +2,7 @@
 
 [Live website](https://ebrahemalwasti.github.io/portfolio/) · [Professional resume (PDF)](https://ebrahemalwasti.github.io/portfolio/assets/documents/Ebrahem_Alwasti_CV_V4.pdf)
 
-A content-driven, progressively enhanced technical portfolio for AI/ML engineering, computer vision, agentic systems, software engineering research and technical leadership. This repository is the maintainable successor to the single-file portfolio; its existing public content, visual design and hash navigation are preserved.
+A content-driven, progressively enhanced technical portfolio for AI/ML engineering, computer vision, agentic systems, software engineering research and technical leadership. The gallery, searchable project index and interactive mathematical forms use locally served assets. Existing project links still work.
 
 ## Architecture
 
@@ -17,7 +17,7 @@ Astro generates static HTML at build time. Structured project, experience and sk
       pages/           Portfolio and static 404
       styles/          Tokens, base, layout and component families
     public/            Public resume, preview, favicon, crawling metadata
-    tests/             Unit, integration, browser, axe and visual parity tests
+    tests/             Unit, integration, browser, axe and visual tests
     scripts/           Build/release integrity and test server
     docs/              Architecture, content guide, decisions
 
@@ -36,7 +36,7 @@ Open the URL printed by Astro, including the /portfolio/ base path. The reposito
     npx playwright install --with-deps chromium
     npm run test:e2e
 
-Validation runs Astro strict checking, ESLint, Prettier, unit and integration tests, the static build, and generated asset/anchor checks. Browser tests exercise navigation, search, disclosure controls, theme persistence, responsive widths, deep links, resume access, JavaScript-disabled rendering and accessibility. Visual comparisons load the historical V2 commit directly from Git history; shallow clones may need a full fetch. A local Chromium executable can be supplied using PLAYWRIGHT_CHROMIUM_EXECUTABLE. See [Architecture](docs/ARCHITECTURE.md) and [Content guide](docs/CONTENT_GUIDE.md).
+Validation runs Astro strict checking, ESLint, Prettier, unit and integration tests, the static build, and generated asset/anchor checks. Browser tests exercise navigation, search, disclosure controls, theme persistence, responsive widths, deep links, resume access, JavaScript-disabled rendering and accessibility. Visual tests cover both themes, motion controls, the work gallery and project content on desktop and mobile. A local Chromium executable can be supplied using PLAYWRIGHT_CHROMIUM_EXECUTABLE. See [Architecture](docs/ARCHITECTURE.md) and [Content guide](docs/CONTENT_GUIDE.md).
 
 ## Publishing
 

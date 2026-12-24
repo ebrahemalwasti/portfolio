@@ -18,6 +18,8 @@ export function initSkills(): void {
         domain.value,
       );
       group.hidden = !show;
+      const details = group.querySelector("details");
+      if (details) details.open = show && Boolean(query.value.trim() || domain.value);
       if (show) visible++;
     }
     count.textContent = `${visible} of ${groups.length} skill domains`;

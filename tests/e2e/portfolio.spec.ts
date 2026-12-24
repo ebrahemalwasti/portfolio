@@ -92,7 +92,7 @@ test("theme persistence, legacy links, history and public resume", async ({ page
   const download = page.waitForEvent("download");
   await page.locator("#download-cv").click();
   expect((await download).suggestedFilename()).toBe("Ebrahem_Alwasti_CV_V4.pdf");
-  await expect(page.locator("#contact a[href^='mailto:']").first()).toBeVisible();
+  await expect(page.locator("#contact a[href^='https://www.linkedin.com/']").first()).toBeVisible();
 });
 test("responsive layout and keyboard-operable mobile navigation", async ({ page }) => {
   await page.goto("./");

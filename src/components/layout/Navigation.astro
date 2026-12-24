@@ -1,34 +1,38 @@
 ---
+import Icon from "../ui/Icon.astro";
 import navigation from "../../content/navigation.json";
+const primary = ["home", "projects", "experience", "research", "about"];
 ---
 
 <header class="side">
-  <a class="brand" href="#home"
-    ><span class="mark" aria-hidden="true">EA</span><span
-      >Ebrahem Alwasti<small>Engineering portfolio</small></span
-    ></a
-  >
-  <nav id="nav" class="nav" aria-label="Main navigation">
-    {
-      navigation.map((entry, index) => (
-        <a href={`#${entry.id}`} aria-current={index === 0 ? "location" : undefined}>
-          {entry.label}
-        </a>
-      ))
-    }
-  </nav>
-  <div class="side-bottom">
-    <button class="theme" id="theme"
-      ><span class="theme-text">Color theme</span><span id="theme-label">Light</span></button
-    ><button
-      class="menu"
-      id="menu"
-      aria-expanded="false"
-      aria-controls="nav"
-      aria-label="Menu: Open navigation">Menu</button
-    ><div class="side-social">
-      <a href="https://github.com/ebrahemalwasti">GitHub ↗</a><a
-        href="https://www.linkedin.com/in/ebrahem-alwasti/">LinkedIn ↗</a
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Ebrahem Alwasti home"
+      ><svg viewBox="0 0 52 32" width="45" height="29" aria-hidden="true"
+        ><path
+          fill="currentColor"
+          d="M0 1h27l-4 7H0zm0 11h21l-4 7H0zm0 11h15l-4 7H0zm15 7 17-30h3l15 30h-9l-8-16-9 16z"
+        ></path></svg
+      ></a
+    >
+    <nav id="nav" class="nav" aria-label="Main navigation">
+      {
+        primary.map((id, i) => (
+          <a href={"#" + id} aria-current={i === 0 ? "location" : undefined}>
+            {navigation.find((x) => x.id === id)?.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="utilities">
+      <button id="theme" aria-labelledby="theme-label"
+        ><Icon name="sun" size={19} /><Icon name="moon" size={19} /><span
+          id="theme-label"
+          class="sr">Switch color theme</span
+        ></button
+      >
+      <a class="connect" href="#contact">Get in touch <Icon name="out" size={14} /></a>
+      <button id="menu" aria-controls="nav" aria-label="Menu: Open navigation" aria-expanded="false"
+        ><Icon name="menu" size={21} /></button
       >
     </div>
   </div>

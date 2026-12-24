@@ -53,94 +53,68 @@
   min-height: 42px;
 }
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  align-items: start;
+  border-bottom: 1px solid var(--line);
 }
 .project {
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--panel);
-  overflow: hidden;
-  scroll-margin-top: 12px;
-  min-width: 0;
-}
-.project:has(details[open]) {
-  grid-column: 1/-1;
-  border-color: var(--accent);
-}
-.project-head {
-  padding: 22px 23px 0;
-}
-.project-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.category {
-  color: var(--muted);
-  font: 12px/1.4 var(--mono);
-}
-.status {
-  color: var(--teal);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 650;
-}
-.project h3 {
-  font-size: 1.38rem;
-  line-height: 1.2;
-}
-.project .context {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 13px;
-}
-.project-desc {
-  font-size: 15px;
-  line-height: 1.55;
-  min-height: 47px;
-}
-.project .chips {
-  margin-bottom: 14px;
-}
-.project details > summary {
-  margin: 0;
-  padding: 13px 23px;
   border-top: 1px solid var(--line);
-  color: var(--accent);
-  font-size: 14px;
-  cursor: pointer;
-  font-weight: 700;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 48px;
+  scroll-margin-top: 14px;
 }
-.project details > summary::-webkit-details-marker {
+.project summary {
+  display: grid;
+  grid-template-columns: 40px 2.3fr 1fr 1fr 30px;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  line-height: 1.35;
+}
+summary::-webkit-details-marker {
   display: none;
 }
-.project details > summary:after {
-  content: "+";
-  font-size: 20px;
-  line-height: 1;
+.idx,
+.category,
+.context {
+  font: 12px/1.45 var(--mono);
+  color: var(--muted);
 }
-.project details[open] > summary:after {
+.status {
+  color: var(--accent);
+  font-size: 13px;
+}
+.p-title {
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+:is(.project, .skill-group) summary:after {
+  content: "+";
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--accent);
+  justify-self: end;
+}
+:is(.project, .skill-group) details[open] > summary:after {
   content: "−";
 }
-.project details > summary:hover {
-  background: var(--elev);
+:is(.project, .skill-group) summary:hover,
+:is(.project, .skill-group) details[open] > summary {
+  color: var(--accent);
 }
 .case {
-  padding: 22px 23px 27px;
-  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: var(--r);
+  margin-bottom: 30px;
+}
+.project-desc {
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  max-width: 840px;
+}
+.project .chips {
+  margin-bottom: 28px;
 }
 .case-grid {
   display: grid;
@@ -152,7 +126,8 @@
   color: var(--muted);
   font-size: 15px;
 }
-.case-grid h4 {
+.case-grid h3 {
+  font-size: 1.14rem;
   color: var(--text);
   margin-bottom: 9px;
 }
@@ -197,6 +172,16 @@
 }
 .diagram-mobile {
   display: none !important;
+}
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
 }
 .case .related {
   border-top: 1px solid var(--line);

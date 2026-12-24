@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+const projects = JSON.parse(
+  readFileSync("src/content/projects.json", "utf8"),
+) as typeof import("../../src/content/projects.json");
 import { test, expect } from "@playwright/test";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
@@ -15,95 +19,59 @@ for (const theme of ["light", "dark"] as const) {
     { width: 1363, height: 936 },
     { width: 390, height: 844 },
   ]) {
-    test(`visual parity: ${theme} ${size.width}px`, async ({ browser, request }) => {
-      test.skip(
-        !(await request.get("/baseline/")).ok(),
-        "Historical baseline checkout is unavailable",
-      );
-      const a = await browser.newContext({
-        viewport: size,
-        colorScheme: theme,
-        reducedMotion: "reduce",
+    test(`interactive artwork and gallery: ${theme} ${size.width}px`, async ({ page }) => {
+      const failed: string[] = [];
+      page.on("response", (r) => {
+        if (!r.ok()) failed.push(r.url());
       });
-      const b = await browser.newContext({
-        viewport: size,
-        colorScheme: theme,
-        reducedMotion: "reduce",
-      });
-      const old = await a.newPage(),
-        current = await b.newPage();
-      await old.goto("http://127.0.0.1:4321/baseline/");
-      await current.goto("http://127.0.0.1:4321/portfolio/");
-      await expect(current.locator("h1")).toBeVisible();
-      await old.locator("#project-count").waitFor();
-      await current.locator("#project-count").waitFor();
-      const states = ["#home", "#projects", "#alpr"];
-      for (const state of states) {
-        await old.goto("http://127.0.0.1:4321/baseline/" + state);
-        await current.goto("http://127.0.0.1:4321/portfolio/" + state);
-        if (state === "#alpr") {
-          await expect(old.locator("#alpr details")).toHaveAttribute("open", "");
-          await expect(current.locator("#alpr details")).toHaveAttribute("open", "");
-        }
-        await expect(current.locator(state)).toBeVisible();
-        await old.waitForTimeout(300);
-        await current.waitForTimeout(300);
-        const original = await old.screenshot({ animations: "disabled" }),
-          refactored = await current.screenshot({ animations: "disabled" });
-        const ratio = imageDifference(original, refactored);
-        await test
-          .info()
-          .attach(`baseline-${state.slice(1)}`, { body: original, contentType: "image/png" });
-        await test
-          .info()
-          .attach(`refactored-${state.slice(1)}`, { body: refactored, contentType: "image/png" });
-        expect(ratio, `changed pixel ratio for ${state}: ${ratio}`).toBeLessThan(0.025);
-      }
-      await a.close();
-      await b.close();
+      await page.setViewportSize(size);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("./");
+      if (theme === "light") await page.locator("#theme").click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("#motion")).toHaveAccessibleName("Play animation");
+      const canvas = page.locator("#weave.ready");
+      // Read the drawing surface itself so sticky navigation and hover
+      // styles cannot obscure the frame after scrolling on small screens.
+      const snapshot = async () => {
+        const data = await canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL());
+        return Buffer.from(data.substring(data.indexOf(",") + 1), "base64");
+      };
+      const first = await snapshot();
+      await page.locator("#next-form").click();
+      await expect(page.locator("#figure-title")).toHaveText("Orbital wave");
+      const second = await snapshot();
+      expect(imageDifference(first, second)).toBeGreaterThan(0.015);
+      await page.locator("#previous-form").click();
+      await page.mouse.move(0, 0);
+      expect(imageDifference(first, await snapshot())).toBeLessThan(0.005);
+      await page.locator("#motion").click();
+      await expect(page.locator("#motion")).toHaveAccessibleName("Pause animation");
+      await page.locator("#motion").click();
+      await expect(page.locator("#motion")).toHaveAccessibleName("Play animation");
+      await page.getByRole("link", { name: "Explore work" }).click();
+      await expect(page.locator(".cover")).toHaveCount(6);
+      await expect(page.locator(".art span").first()).toHaveCSS("background-image", /fields.webp/);
+      await page.locator('.cover[href="#pharmamind-x"]').click();
+      await expect(page.locator("#pharmamind-x details")).toHaveAttribute("open", "");
+      await expect(page.locator("#pharmamind-x summary")).toBeInViewport();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      ).toBeTruthy();
+      expect(failed).toEqual([]);
     });
   }
 }
-test("all public professional section text is preserved", async ({ browser, request }) => {
-  test.skip(!(await request.get("/baseline/")).ok(), "Historical baseline checkout is unavailable");
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const old = await ctx.newPage(),
-    current = await ctx.newPage();
-  await old.goto("http://127.0.0.1:4321/baseline/");
-  await current.goto("http://127.0.0.1:4321/portfolio/");
-  // Normalize word boundaries between HTML nodes and ignore non-content search option order.
-  const extract = (page: typeof old) =>
-    page.locator("main>section").evaluateAll((sections) =>
-      sections.map((section) => {
-        const clone = section.cloneNode(true) as HTMLElement;
-        clone.querySelectorAll("select,svg,button,input,img").forEach((el) => el.remove());
-        const walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
-        const text: string[] = [];
-        let n: Node | null;
-        while ((n = walker.nextNode())) {
-          const s = (n.textContent ?? "").trim();
-          if (s) text.push(s);
-        }
-        return [section.id, text.join(" ").replace(/\s+/g, " ").trim()];
-      }),
+test("all project details survive static rendering", async ({ page }) => {
+  await page.goto("./");
+  for (const project of projects) {
+    const row = page.locator("#" + project.id);
+    await expect(row.locator(".p-title")).toHaveText(project.title);
+    await expect(row.locator(".project-desc")).toHaveText(project.summary);
+    await expect(row.locator(".case-grid p")).toHaveText(
+      project.sections.map((section) => section.body),
     );
-  const previous = await extract(old),
-    next = await extract(current);
-  // The View PDF action is a native anchor now and is usable without JavaScript.
-  for (const [i, entry] of previous.entries()) {
-    const actual = next[i];
-    expect(actual?.[0]).toBe(entry[0]);
-    if (entry[0] === "resume") {
-      expect(actual?.[1]?.replace("View PDF ↗ ", "")).toBe(entry[1]);
-    } else if (entry[0] === "home") {
-      // Only the approved role wording and ALPR entry link differ from the historical hero.
-      expect(actual?.[1]).toBe(
-        entry[1]
-          ?.replace("AI/ML Engineer & Technical Lead", "AI/ML Engineer & AI Team Lead")
-          .replace("Explore my work", "View ALPR case study"),
-      );
-      await expect(current.locator("#home .actions a").first()).toHaveAttribute("href", "#alpr");
-    } else expect(actual?.[1]).toBe(entry[1]);
+    await expect(row.locator(".chip")).toHaveText(project.technologies);
   }
-  await ctx.close();
 });

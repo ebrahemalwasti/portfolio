@@ -13,6 +13,21 @@ export function initNavigation(): void {
     menu.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-label", open ? "Menu: Close navigation" : "Menu: Open navigation");
   });
+  document.addEventListener("click", (event) => {
+    if (
+      nav.classList.contains("open") &&
+      event.target instanceof Node &&
+      !menu.contains(event.target) &&
+      !nav.contains(event.target)
+    )
+      close();
+  });
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && !event.shiftKey && nav.classList.contains("open")) {
+      event.preventDefault();
+      nav.querySelector("a")?.focus();
+    }
+  });
   nav.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) close();
   });
@@ -34,7 +49,8 @@ export function initNavigation(): void {
       else break;
     }
     for (const link of links) {
-      if (chosen && link.hash === "#" + chosen.id) link.setAttribute("aria-current", "location");
+      if (chosen && link.hash === "#" + (chosen.id === "selected" ? "projects" : chosen.id))
+        link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
     ticking = false;

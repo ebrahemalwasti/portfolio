@@ -11,12 +11,7 @@ const { experience, titles } = Astro.props;
 <section class="section" id="experience">
   <div class="wrap">
     <header class="section-header">
-      <p class="eyebrow">Professional experience</p><h2>A progression through applied AI.</h2><p
-        class="lead"
-      >
-        From independent education and internal speech intelligence to commercial AI architecture,
-        vision systems and technical leadership.
-      </p>
+      <p class="eyebrow">Career</p><h2>Work experience<span>.</span></h2>
     </header>
     <div class="timeline">
       {experience.map((entry) => <ExperienceEntry {entry} {titles} />)}

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Selected from "../components/sections/Selected.astro";
 import Hero from "../components/sections/Hero.astro";
 import About from "../components/sections/About.astro";
 import Experience from "../components/sections/Experience.astro";
@@ -21,15 +22,16 @@ const titles = new Map(projects.map((project) => [project.id, project.data.title
 ---
 
 <BaseLayout>
-  <Hero {projects} />
-  <About />
-  <Experience {experience} {titles} />
+  <Hero />
+  <Selected {projects} />
   <ProjectExplorer {projects} {titles} />
+  <Experience {experience} {titles} />
   <Expertise {skills} {titles} />
   <Research />
+  <EngineeringApproach />
+  <About />
   <Leadership />
   <Education />
-  <EngineeringApproach />
   <Resume />
   <Contact />
 </BaseLayout>

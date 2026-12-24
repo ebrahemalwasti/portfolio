@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "../ui/Icon.astro";
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+const { projects } = Astro.props;
+const cases = [
+  [
+    "alpr",
+    "License plate recognition",
+    "Reading plates across different formats, angles and lighting conditions.",
+  ],
+  [
+    "smartqa",
+    "SmartQA",
+    "Turning requirements into browser tests that people review before execution.",
+  ],
+  ["pharmamind-x", "PharmaMind.X", "Using molecular graphs to study how pairs of drugs interact."],
+  [
+    "recap",
+    "Screen recapture detection",
+    "Detecting a photograph of a display from a single image.",
+  ],
+  [
+    "video-alpr",
+    "Video plate recognition",
+    "Turning many frames of a vehicle into one plate reading.",
+  ],
+  [
+    "realorscreen",
+    "RealOrScreen",
+    "Measuring where people and models disagree on image authenticity.",
+  ],
+] as const;
+---
+
+<section id="selected" class="section">
+  <div class="wrap">
+    <header class="work-intro">
+      <h2>Selected work<span>.</span></h2><a class="text-link" href="#projects"
+        >All {projects.length} projects <Icon name="arrow" /></a
+      >
+    </header>
+    <div class="gallery">
+      {
+        cases.map(([id, title, summary]) => {
+          const entry = projects.find((p) => p.id === id)?.data;
+          return (
+            <a href={"#" + id} class="cover" data-art={id}>
+              <div class="art">
+                <>
+                  <span />
+                  <span class="go">
+                    <Icon name="out" />
+                  </span>
+                </>
+              </div>
+              <div class="tile-meta">
+                {entry?.category} <i /> {entry?.maturity}
+              </div>
+              <>
+                <h3>{title}</h3>
+                <p>{summary}</p>
+              </>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
